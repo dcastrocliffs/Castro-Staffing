@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Castro Staffing LLC — Reliable Workers. On Demand.</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #0F1A2E;
+  --navy-mid: #1B2A4A;
+  --navy-light: #253757;
+  --amber: #F5A623;
+  --amber-light: #FFD07B;
+  --white: #FAFAFA;
+  --gray-100: #F0F0F0;
+  --gray-200: #D4D4D4;
+  --gray-400: #8A8A8A;
+  --gray-600: #555555;
+  --green: #22C55E;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== NAV ==================== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(15, 26, 46, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(245, 166, 35, 0.08);
+  transition: all 0.3s ease;
+}
+nav.scrolled {
+  padding: 0.9rem 2rem;
+  background: rgba(15, 26, 46, 0.95);
+}
+.nav-logo {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.nav-logo span { color: var(--amber); }
+.nav-links {
+  display: flex;
+  gap: 2.25rem;
+  align-items: center;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--gray-200);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--amber); }
+.nav-cta {
+  background: var(--amber);
+  color: var(--navy) !important;
+  padding: 0.6rem 1.4rem;
+  border-radius: 6px;
+  font-weight: 700 !important;
+  transition: transform 0.2s, box-shadow 0.2s !important;
+}
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(245, 166, 35, 0.35);
+  color: var(--navy) !important;
+}
+
+/* Mobile menu */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+}
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--white);
+  transition: all 0.3s;
+}
+
+/* ==================== HERO ==================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 8rem 2rem 4rem;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 80vw;
+  height: 80vw;
+  background: radial-gradient(circle, rgba(245, 166, 35, 0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245, 166, 35, 0.2), transparent);
+}
+.hero-grid {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(245,166,35,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(245,166,35,0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+}
+.hero-content {
+  max-width: 800px;
+  position: relative;
+  z-index: 2;
+  margin-left: 6%;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(245, 166, 35, 0.1);
+  border: 1px solid rgba(245, 166, 35, 0.2);
+  padding: 0.45rem 1rem;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--amber);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  animation: fadeInUp 0.6s ease both;
+}
+.hero-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6vw, 4.8rem);
+  line-height: 1.08;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.6s ease 0.1s both;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--amber);
+}
+.hero p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--gray-200);
+  max-width: 560px;
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 0.6s ease 0.2s both;
+}
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.6s ease 0.3s both;
+}
+.btn-primary {
+  background: var(--amber);
+  color: var(--navy);
+  padding: 0.95rem 2rem;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(245, 166, 35, 0.3);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  padding: 0.95rem 2rem;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-secondary:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== TRUST BAR ==================== */
+.trust-bar {
+  background: var(--navy-mid);
+  border-top: 1px solid rgba(245,166,35,0.08);
+  border-bottom: 1px solid rgba(245,166,35,0.08);
+  padding: 2.5rem 2rem;
+}
+.trust-items {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.trust-item {
+  text-align: center;
+  padding: 0.5rem;
+}
+.trust-icon {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+.trust-item strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.2rem;
+}
+.trust-item span {
+  font-size: 0.75rem;
+  color: var(--gray-400);
+}
+
+/* ==================== SECTIONS ==================== */
+section {
+  padding: 6rem 2rem;
+}
+.section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.section-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--gray-200);
+  max-width: 600px;
+  margin-bottom: 3.5rem;
+}
+
+/* ==================== SERVICES ==================== */
+#services { background: var(--navy); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.service-card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 2rem 1.75rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover {
+  border-color: rgba(245,166,35,0.15);
+  transform: translateY(-3px);
+}
+.service-icon {
+  width: 44px;
+  height: 44px;
+  background: rgba(245, 166, 35, 0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 1.25rem;
+}
+.service-card h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+.service-card p {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--gray-400);
+}
+
+/* ==================== WHY US ==================== */
+#why {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.why-features {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.why-feature {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+.why-feature-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background: rgba(245, 166, 35, 0.1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-top: 2px;
+}
+.why-feature h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.why-feature p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--gray-400);
+}
+.why-stat-box {
+  background: var(--navy);
+  border: 1px solid rgba(245,166,35,0.12);
+  border-radius: 16px;
+  padding: 3rem;
+  text-align: center;
+}
+.why-stat-number {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  color: var(--amber);
+  line-height: 1;
+}
+.why-stat-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.why-stat-desc {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  line-height: 1.6;
+}
+.why-stat-divider {
+  width: 40px;
+  height: 2px;
+  background: var(--amber);
+  margin: 2rem auto;
+}
+
+/* ==================== CONTACT ==================== */
+#contact {
+  background: var(--navy-mid);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+.contact-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+.contact-info p {
+  color: var(--gray-200);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  color: var(--gray-200);
+  font-size: 0.95rem;
+}
+.contact-detail-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(245, 166, 35, 0.1);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.form-row { display: flex; gap: 1rem; }
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+  width: 100%;
+  background: var(--navy);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus {
+  outline: none;
+  border-color: var(--amber);
+}
+.contact-form textarea { min-height: 120px; resize: vertical; }
+.contact-form select option { background: var(--navy); }
+
+/* ==================== FOOTER ==================== */
+footer {
+  background: var(--navy);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+footer p {
+  color: var(--gray-600);
+  font-size: 0.8rem;
+}
+footer a {
+  color: var(--amber);
+  text-decoration: none;
+}
+
+/* ==================== CHATBOT ==================== */
+.chat-bubble {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 60px;
+  height: 60px;
+  background: var(--amber);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 25px rgba(245, 166, 35, 0.4);
+  z-index: 200;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+}
+.chat-bubble:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 35px rgba(245, 166, 35, 0.5);
+}
+.chat-bubble svg { width: 26px; height: 26px; fill: var(--navy); }
+
+.chat-panel {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 380px;
+  height: 520px;
+  background: var(--navy);
+  border: 1px solid rgba(245,166,35,0.15);
+  border-radius: 16px;
+  z-index: 201;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.chat-panel.open { display: flex; }
+.chat-header {
+  padding: 1rem 1.25rem;
+  background: var(--navy-mid);
+  border-bottom: 1px solid rgba(245,166,35,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.chat-avatar {
+  width: 32px;
+  height: 32px;
+  background: var(--amber);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.7rem;
+  color: var(--navy);
+}
+.chat-header-info strong {
+  font-size: 0.85rem;
+  display: block;
+}
+.chat-header-info span {
+  font-size: 0.7rem;
+  color: var(--green);
+}
+.chat-close {
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  line-height: 1;
+}
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.chat-msg {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  animation: msgIn 0.3s ease both;
+}
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.chat-msg.bot {
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.05);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+.chat-msg.user {
+  background: var(--amber);
+  color: var(--navy);
+  font-weight: 500;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+.chat-input-wrap {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  gap: 0.5rem;
+}
+.chat-input {
+  flex: 1;
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}
+.chat-input:focus { outline: none; border-color: var(--amber); }
+.chat-send {
+  background: var(--amber);
+  border: none;
+  border-radius: 8px;
+  width: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s;
+}
+.chat-send:hover { transform: scale(1.05); }
+.chat-send svg { width: 18px; height: 18px; fill: var(--navy); }
+.chat-typing {
+  display: none;
+  align-self: flex-start;
+  padding: 0.6rem 1rem;
+  background: var(--navy-mid);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px;
+  border-bottom-left-radius: 4px;
+  font-size: 0.85rem;
+  color: var(--gray-400);
+}
+.chat-typing.show { display: block; }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .trust-items { grid-template-columns: repeat(2, 1fr); }
+  .hero-content { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .trust-items { grid-template-columns: 1fr; }
+  .form-row { flex-direction: column; }
+  .nav-links { display: none; }
+  .menu-toggle { display: flex; }
+  .nav-links.mobile-open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(245,166,35,0.1);
+    gap: 1.25rem;
+  }
+  .chat-panel {
+    width: calc(100vw - 1.5rem);
+    right: 0.75rem;
+    bottom: 0.75rem;
+    height: 70vh;
+  }
+  .hero { padding: 7rem 1.25rem 3rem; }
+  section { padding: 4rem 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Castro <span>Staffing</span></div>
+  <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#apply">Apply for Work</a></li>
+    <li><a href="#contact" class="nav-cta">Request Workers</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Now Accepting New Clients</div>
+    <h1>Reliable Workers.<br><em>On Demand.</em></h1>
+    <p>Castro Staffing supplies insured, vetted labor to warehouses, restoration companies, contractors, manufacturers, and businesses across the Southeast. Whatever your industry — we staff it.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Request Workers →</a>
+      <a href="#apply" class="btn-secondary">Apply for Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-items">
+    <div class="trust-item">
+      <div class="trust-icon">🛡️</div>
+      <strong>Licensed &amp; Bonded</strong>
+      <span>South Carolina</span>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">📋</div>
+      <strong>Workers' Comp</strong>
+      <span>Full Coverage</span>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">✅</div>
+      <strong>General Liability</strong>
+      <span>Insured</span>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">⏱️</div>
+      <strong>3+ Years</strong>
+      <span>Proven Track Record</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">What We Staff</div>
+    <h2 class="section-title">Any Industry. Any Scale.</h2>
+    <p class="section-subtitle">From 2 workers for a day to 50 for a month — we handle hiring, payroll, insurance, and replacements so you can focus on running your business.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏗️</div>
+        <h3>Restoration &amp; Remediation</h3>
+        <p>Water damage, fire damage, mold remediation, demolition, and cleanup crews.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔨</div>
+        <h3>General Construction</h3>
+        <p>Framing, drywall, painting, flooring, site prep, and roofing support teams.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📦</div>
+        <h3>Warehouse &amp; Distribution</h3>
+        <p>Order picking, packing, loading and unloading, forklift operators, and inventory.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Manufacturing &amp; Production</h3>
+        <p>Assembly line, machine operators, quality control, and material handling.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧹</div>
+        <h3>Commercial Cleaning</h3>
+        <p>Office cleaning, post-construction cleanup, janitorial, and turnover crews.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌿</div>
+        <h3>Landscaping &amp; Maintenance</h3>
+        <p>Mowing, hardscaping, irrigation, lot clearing, and property maintenance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🍽️</div>
+        <h3>Event &amp; Hospitality</h3>
+        <p>Setup and teardown crews, banquet staff, venue labor, and catering support.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Skilled Trades Support</h3>
+        <p>Helpers for electricians, plumbers, and HVAC crews on commercial and residential jobs.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📈</div>
+        <h3>Surge &amp; Project Staffing</h3>
+        <p>Short-term crews for large jobs, seasonal demand, or any industry spike you're facing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div>
+        <div class="section-label">Why Castro Staffing</div>
+        <h2 class="section-title">We Handle Everything.<br>You Stay Staffed.</h2>
+        <p class="section-subtitle" style="margin-bottom: 2.5rem;">One call. Crews on-site within 24–48 hours. No HR headaches, no workers' comp liability, no turnover costs.</p>
+        <div class="why-features">
+          <div class="why-feature">
+            <div class="why-feature-icon">⚡</div>
+            <div>
+              <h4>Crews Ready in 24–48 Hours</h4>
+              <p>Tell us what you need and when. We deploy vetted, insured workers to your site fast.</p>
+            </div>
+          </div>
+          <div class="why-feature">
+            <div class="why-feature-icon">💼</div>
+            <div>
+              <h4>We Handle Payroll &amp; Insurance</h4>
+              <p>Hiring, payroll, workers' comp, general liability — all on us. You get a simple hourly rate.</p>
+            </div>
+          </div>
+          <div class="why-feature">
+            <div class="why-feature-icon">🔄</div>
+            <div>
+              <h4>No-Show? We Replace Same Day</h4>
+              <p>If a worker doesn't show, we send a replacement. Your job site never goes understaffed.</p>
+            </div>
+          </div>
+          <div class="why-feature">
+            <div class="why-feature-icon">📊</div>
+            <div>
+              <h4>Scale Up or Down Anytime</h4>
+              <p>Need 5 workers this week and 20 next week? No contracts to renegotiate. Just call.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-stat-box">
+        <div class="why-stat-number">3+</div>
+        <div class="why-stat-label">Years in Operation</div>
+        <div class="why-stat-desc">Supplying reliable labor crews to major restoration companies in the Greenville, SC area.</div>
+        <div class="why-stat-divider"></div>
+        <div class="why-stat-desc" style="margin-top: 0;">Based in Greenville, serving the Upstate and expanding throughout the Southeast. Spartanburg, Anderson, Simpsonville, Greer, Easley, and beyond.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label">Get In Touch</div>
+        <h3>Need Workers? Let's Talk.</h3>
+        <p>Fill out the form and Dennis from Castro Staffing will follow up within 24 hours with a custom quote. Or chat with us now using the chat button.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          Greenville, South Carolina
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <a href="tel:" style="color: var(--amber); text-decoration: none;">(XXX) XXX-XXXX</a>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <a href="mailto:info@castrostaffing.com" style="color: var(--amber); text-decoration: none;">info@castrostaffing.com</a>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm" onsubmit="handleContactSubmit(event)">
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="text" name="company" placeholder="Company Name" required>
+        </div>
+        <div class="form-row">
+          <input type="tel" name="phone" placeholder="Phone Number" required>
+          <input type="email" name="email" placeholder="Email Address">
+        </div>
+        <select name="industry">
+          <option value="">What industry are you in?</option>
+          <option value="restoration">Restoration / Remediation</option>
+          <option value="construction">General Construction</option>
+          <option value="warehouse">Warehouse / Distribution</option>
+          <option value="manufacturing">Manufacturing / Production</option>
+          <option value="cleaning">Commercial Cleaning</option>
+          <option value="landscaping">Landscaping / Maintenance</option>
+          <option value="hospitality">Event / Hospitality</option>
+          <option value="other">Other</option>
+        </select>
+        <textarea name="message" placeholder="Tell us what you need — how many workers, what kind of work, when do you need them?"></textarea>
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">Send Request →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY SECTION -->
+<section id="apply" style="background: var(--navy);">
+  <div class="section-inner" style="text-align: center; max-width: 650px;">
+    <div class="section-label">For Workers</div>
+    <h2 class="section-title">Looking for Work?</h2>
+    <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">Castro Staffing is always looking for reliable, hardworking people. Multiple industries, flexible schedules, competitive pay. Apply now and we'll be in touch.</p>
+    <a href="/apply" class="btn-primary" style="font-size: 1.05rem; padding: 1.1rem 2.5rem;">Apply Now →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Castro Staffing LLC. All rights reserved. Greenville, South Carolina.<br>Licensed &amp; Bonded · Workers' Comp · General Liability Insured</p>
+</footer>
+
+<!-- CHATBOT -->
+<button class="chat-bubble" id="chatBubble" onclick="toggleChat()" aria-label="Chat with us">
+  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/><path d="M7 9h10v2H7zm0-3h10v2H7z"/></svg>
+</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-header-left">
+      <div class="chat-avatar">CS</div>
+      <div class="chat-header-info">
+        <strong>Castro Staffing</strong>
+        <span>● Online now</span>
+      </div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot">Hey! 👋 I'm the Castro Staffing assistant. Are you looking to hire workers for your business, or are you looking for work yourself?</div>
+  </div>
+  <div class="chat-typing" id="chatTyping">Typing...</div>
+  <div class="chat-input-wrap">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">
+      <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Chat toggle
+function toggleChat() {
+  const panel = document.getElementById('chatPanel');
+  const bubble = document.getElementById('chatBubble');
+  panel.classList.toggle('open');
+  bubble.style.display = panel.classList.contains('open') ? 'none' : 'flex';
+}
+
+// Chat functionality — placeholder (replace with Claude API in Next.js version)
+const chatHistory = [];
+
+async function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  addMessage(msg, 'user');
+  input.value = '';
+
+  // Show typing
+  document.getElementById('chatTyping').classList.add('show');
+
+  // Placeholder response — in the real Next.js version, this calls /api/chat
+  setTimeout(() => {
+    document.getElementById('chatTyping').classList.remove('show');
+    addMessage("Thanks for reaching out! This is a demo — in the live version, I'll be powered by AI and can answer your questions about our staffing services, help you request workers, and more. For now, please fill out the contact form above or call us directly!", 'bot');
+  }, 1500);
+}
+
+function addMessage(text, sender) {
+  const container = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${sender}`;
+  div.textContent = text;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+// Contact form
+function handleContactSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = new FormData(form);
+  // In real version, POST to /api/leads
+  alert('Thank you! Dennis will be in touch within 24 hours.');
+  form.reset();
+}
+</script>
+
+</body>
+</html>

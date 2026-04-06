@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: #0F1A2E;
+  --color-navy-mid: #1B2A4A;
+  --color-navy-light: #253757;
+  --color-amber: #F5A623;
+  --color-amber-light: #FFD07B;
+  --color-green: #22C55E;
+  --color-gray-100: #F0F0F0;
+  --color-gray-200: #D4D4D4;
+  --color-gray-400: #8A8A8A;
+  --color-gray-600: #555555;
+  --font-body: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), -apple-system, sans-serif;
+  background: var(--color-navy);
+  color: #FAFAFA;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease both;
+}
+
+.animate-fadeInUp-1 {
+  animation: fadeInUp 0.6s ease 0.1s both;
+}
+
+.animate-fadeInUp-2 {
+  animation: fadeInUp 0.6s ease 0.2s both;
+}
+
+.animate-fadeInUp-3 {
+  animation: fadeInUp 0.6s ease 0.3s both;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s infinite;
+}
+
+.animate-msgIn {
+  animation: msgIn 0.3s ease both;
 }
